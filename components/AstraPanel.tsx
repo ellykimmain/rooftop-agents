@@ -196,7 +196,7 @@ export default function AstraPanel({
             <span>
               이번 실행 {formatNumber(result.tokens.total)} 토큰 · {result.mode === "save" ? `${result.tokens.savedPct}% 절약` : "전체 호출"}
             </span>
-            <span>Astra에 그대로 붙여넣기</span>
+            <span>{isShorts ? "Astra에 그대로 붙여넣기" : "그대로 복사해 쓰기"}</span>
           </div>
         </div>
       </div>

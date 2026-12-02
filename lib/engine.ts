@@ -144,7 +144,7 @@ function buildMessages(kind: Room["kind"], topic: string, ep: EpisodeContent, co
     kind === "shorts"
       ? `애들아 집합. 우여니 님 안건 들어왔다 — "${shortSummary(topic)}". 지피티 개요부터, 클로드가 훅 깎고, 제미나이는 공인 자료로 대조해. 딴 데 호출 금지, 토큰 아낀다.`
       : kind === "marketing"
-        ? `개발실 집합. 안건은 "${shortSummary(topic)}". 지피티는 구조와 지표부터, 클로드는 UX·비용 허점, 제미나이는 벤더 문서 대조. 토큰 아껴서 필요한 것만 불러.`
+        ? `개발실 집합. 안건은 "${shortSummary(topic)}". 지피티는 구조와 지표부터, 클로드는 UX·비용 허점을 맡고, 서로 틀린 부분은 바로 짚어. 토큰 아껴서 필요한 것만 불러.`
         : `마케팅실 집합. 오늘 안건 "${shortSummary(topic)}". 지피티는 타깃과 메시지, 클로드는 채널 문안, 제미나이는 시장·경쟁사 자료 대조. 중복 호출 금지.`;
 
   const messages: RunMessage[] = [

@@ -33,7 +33,7 @@ const ROOM_META: Record<string, string[]> = {
 
 const LOG_HINT: Record<string, string> = {
   shorts: "지피티 개요 → 클로드 훅 → 제미나이 팩트체크 → 융융이 정리",
-  marketing: "지피티 구조 → 클로드 UX 검토 → 제미나이 비용 대조",
+  marketing: "지피티 구조 → 클로드 UX 검토 → 융융이 정리",
   money: "지피티 타깃 → 클로드 문안 → 제미나이 자료 대조",
   custom: "융융이가 부른 워커들이 순서대로 의견을 냅니다",
 };
