@@ -34,19 +34,21 @@ const emptyKeys: ApiKeys = { openai: "", anthropic: "", google: "" };
 
 function seedSessions(): RunResult[] {
   const now = Date.now();
-  const shorts = BUILTIN_ROOMS[0];
-  const seeds: Array<{ topic: string; daysAgo: number }> = [
-    { topic: "무전에 '저건 비행기가 아니다'를 남기고 사라진 조종사", daysAgo: 1 },
-    { topic: "호주에서 하루아침에 사라진 5인 가족, 차를 버리고 걸어간 이유", daysAgo: 3 },
+  const [shortsRoom, devRoom, marketingRoom] = BUILTIN_ROOMS;
+  const seeds: Array<{ room: typeof shortsRoom; topic: string; daysAgo: number }> = [
+    { room: shortsRoom, topic: "1인 기업·크리에이터용 AI 자동화 파이프라인 3단계 요약 쇼츠", daysAgo: 1 },
+    { room: devRoom, topic: "멀티 AI 라우팅으로 API 토큰 비용 48% 절감하는 아키텍처 설계", daysAgo: 2 },
+    { room: devRoom, topic: "SaaS 첫 화면 이탈률 30% 줄이는 온보딩 UX 개편안", daysAgo: 3 },
+    { room: marketingRoom, topic: "B2B SaaS 런칭 캠페인: 타깃 한 문장과 채널 2개로 정리", daysAgo: 4 },
   ];
   return seeds.map((seed, i) => {
-    const run = buildRun(seed.topic, shorts, "save");
+    const run = buildRun(seed.topic, seed.room, "save");
     return {
       ...run.result,
       id: `seed-${i}`,
-      roomId: shorts.id,
-      roomName: shorts.name,
-      roomEmoji: shorts.emoji,
+      roomId: seed.room.id,
+      roomName: seed.room.name,
+      roomEmoji: seed.room.emoji,
       createdAt: now - seed.daysAgo * 24 * 60 * 60 * 1000 - (i + 1) * 38 * 60 * 1000,
       sample: true,
     };
@@ -69,7 +71,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<Persisted>;
         if (parsed.customRooms) setCustomRooms(parsed.customRooms);
-        if (parsed.sessions?.length) setSessions(parsed.sessions);
+        if (parsed.sessions?.length) {
+          // 샘플 기록은 항상 최신 예시로 교체하고, 직접 돌린 기록만 그대로 둔다.
+          const real = parsed.sessions.filter((run) => !run.sample);
+          const next = [...real, ...seedSessions()]
+            .sort((a, b) => b.createdAt - a.createdAt)
+            .slice(0, 30);
+          setSessions(next);
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...parsed, sessions: next }));
+        }
         if (parsed.mode) setModeState(parsed.mode);
         if (parsed.keys) setKeys({ ...emptyKeys, ...parsed.keys });
         if (typeof parsed.copied === "number") setCopied(parsed.copied);

@@ -186,7 +186,7 @@ function NewRoomSheet({
             id="room-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="예: 스레드 카드뉴스 룸"
+            placeholder="예: 신제품 런칭 캠페인 룸"
             className="mt-1.5 h-11 w-full rounded-xl border border-line bg-black/25 px-3 text-[12.5px] outline-none placeholder:text-faint/60 focus:border-lamp/40"
           />
         </div>

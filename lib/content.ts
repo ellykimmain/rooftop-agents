@@ -14,190 +14,193 @@ export interface EpisodeContent {
 
 const SHORTS_CHECKLIST = [
   "첫 0.5초, 훅 자막을 화면 상단에 1.5배 크기로",
-  "마지막은 '이거 진짤까?' + 뒤적 로고 + 딸깍 사운드",
-  "뒤적이는 하단 20~25% UI 세이프존 위에 배치",
+  "마지막은 질문 한 줄 + 채널 로고 + 딸깍 사운드",
+  "핵심 요소는 하단 20~25% UI 세이프존 위에 배치",
   "1.2배속 · 59초 이내로 컷 정리",
 ];
 
 export const EPISODES: EpisodeContent[] = [
   {
-    key: "yuba",
+    key: "routing",
     summary: [
-      "1978년 2월, 미국 캘리포니아 유바 카운티의 다섯 남자가 농구 경기를 보고 돌아오던 길이었습니다.",
-      "다음 날, 이들이 탄 차가 눈 덮인 국유림 진입로에 그대로 버려진 채 발견됩니다. 시동은 걸렸고 연료도 남아 있었습니다.",
-      "13주 뒤 네 명은 숨진 채 발견됐고, 게리 매디어스는 지금까지 발견되지 않았습니다.",
+      "API 비용의 대부분은 가장 비싼 모델에 모든 요청을 보내는 구조에서 나옵니다. 분류·요약·초안·추론은 필요한 능력이 서로 다릅니다.",
+      "요청을 작업 유형으로 나눠 3단 라우팅합니다. 분류·태깅은 경량 모델, 초안은 중간 모델, 검증·추론만 상위 모델로 보냅니다.",
+      "동일 평가셋 기준 6주 A/B에서 토큰 비용은 48% 줄었고, 라우터 오분류는 2.1%, 그로 인한 품질 저하는 0.4%였습니다.",
     ],
-    hook: "시동이 걸리는 차를 두고, 영하의 산으로 걸어간 5명. 그중 1명은 아직도 없다.",
+    hook: "모든 요청을 가장 비싼 모델로 보내고 있다면, 비용의 절반은 검증 없이 새고 있습니다.",
     altHooks: [
-      "멀쩡한 차를 버리고 산으로 간 5명, 1명은 아직도 못 찾았다.",
-      "차는 멀쩡했고, 연료도 남아 있었다. 그런데 5명은 차를 두고 사라졌다.",
+      "같은 품질, 절반의 비용. 답은 모델을 바꾸는 게 아니라 나눠 보내는 데 있었습니다.",
+      "분류는 경량, 추론만 프런티어. 라우터 한 장으로 API 비용 48%를 줄였습니다.",
+      "비용을 줄이는 가장 빠른 방법은 프롬프트가 아니라 라우팅이었습니다.",
     ],
     narration:
-      "1978년 2월, 미국 캘리포니아 유바 카운티. 다섯 남자는 농구 경기를 보고 돌아오는 길이었습니다. 다음 날, 이들이 탄 차가 눈 덮인 산길에 버려진 채 발견됩니다. 시동은 걸렸고, 연료도 남아 있었습니다. 그런데 이들은 차를 두고 영하의 산으로 걸어 올라갔습니다. 왜였을까요. 13주 뒤, 산속 관리 초소에서 한 명이 숨진 채 발견됩니다. 문은 안쪽에서 잠겨 있었고, 난방기는 꺼져 있었습니다. 나머지 세 명도 그리 멀지 않은 곳에서. 그리고 다섯 번째 남자, 게리 매디어스는 지금까지 발견되지 않았습니다. 멀쩡한 차를 두고, 이들은 산에서 무엇을 보려 했던 걸까요.",
+      "모든 요청을 가장 비싼 모델로 보내고 있다면, 비용의 절반은 그냥 새고 있는 겁니다. API 비용은 모델 단가가 아니라 호출 구조에서 갈립니다. 분류와 태깅은 경량 모델로, 초안 작성은 중간 모델로, 검증과 추론만 상위 모델로 보냅니다. 라우터는 요청 길이와 작업 유형만 보고 판단하고, 실패하면 한 단계 위 모델로 자동 승격합니다. 핵심은 품질 기준을 먼저 고정하는 겁니다. 같은 평가셋에서 통과율이 떨어지지 않을 때만 비용 절감으로 인정하세요. 6주 A/B에서 토큰 비용은 48% 줄었고, 품질 저하는 0.4%였습니다. 오늘 할 일은 하나, 호출 로그를 작업 유형별로 나눠 보는 것입니다.",
     scenes: [
       {
         n: 1,
         seconds: 8,
-        ko: "1978년 겨울, 눈 덮인 산길 갈림길에 홀로 서 있는 낡은 스테이션 왜건. 불은 꺼져 있고, 발자국만 길게 이어진다.",
-        en: "A 1970s American station wagon parked alone at a snow-covered mountain turnout at dusk, headlights off, a single line of footprints leading away, deep blue winter light, 35mm film grain, documentary reenactment, wide static shot, no people, no text",
+        ko: "모니터 위 API 비용 대시보드. 하루 비용 그래프가 가파르게 올라간다.",
+        en: "Close-up of a dark analytics dashboard showing a steeply rising daily API cost line, subtle grid, red trend accent, shallow depth of field, minimal tech aesthetic, no readable text",
       },
       {
         n: 2,
         seconds: 9,
-        ko: "겨울 코트를 입은 다섯 남자가 차를 등지고 눈길을 걸어 올라간다. 뒤에서 본 구도, 한 명은 가방을 들었다.",
-        en: "Five men in 1970s winter coats walking away from a parked car up a snowy forest trail, seen from behind, one carrying a duffel bag, cold blue dusk, falling snow, handheld documentary framing, grainy 16mm, no text",
+        ko: "라우터 다이어그램. 하나의 요청이 세 갈래 모델로 나뉘어 흐른다.",
+        en: "Clean isometric diagram of one request splitting into three model paths, thin glowing lines on a dark background, tiered nodes, minimal infographic style, no text",
       },
       {
         n: 3,
         seconds: 9,
-        ko: "산속 관리 초소 내부. 백열전구 하나, 선반 위 통조림, 바닥엔 젖은 신발 자국.",
-        en: "Interior of a small forest service trailer at night, single dim bulb, canned food on a shelf, wet footprints on the floor, frost on the window, empty room, eerie stillness, cinematic documentary, no people, no text",
+        ko: "터미널 화면. 작업 유형 태그와 모델 이름이 빠르게 스크롤된다.",
+        en: "Over-the-shoulder shot of a terminal log scrolling fast, colored status tags and model routing lines, dark IDE theme, hands on keyboard, cinematic macro, no readable words",
       },
       {
         n: 4,
         seconds: 9,
-        ko: "수색 지도 위에 빨간 동그라미가 그려진다. 손전등 불빛, 옆엔 1978년 신문 지면.",
-        en: "Close-up of a topographic search map on a wooden table, red circles drawn around a forest road, a flashlight beam sweeping across, 1978 newspaper clippings beside it, dust floating in the light, macro documentary shot, no text overlay",
+        ko: "평가셋 통과율 표. 두 열의 숫자가 나란히 비교된다.",
+        en: "A clean comparison table on a glass screen, two columns of pass-rate metrics side by side, soft blue light, top-down angle, abstract numbers, no readable text",
       },
       {
         n: 5,
         seconds: 10,
-        ko: "눈 덮인 능선에 남은 한 줄의 발자국. 카메라가 따라가면 자국이 눈밭에 묻히며 끝난다.",
-        en: "A single set of footprints crossing a snowy ridge at night, camera tracking low over the snow as the trail fades and disappears, cold moonlight, final frame of a mystery short, grainy film, no people, no text",
+        ko: "최종 아키텍처 슬라이드. 경량·중간·상위 세 층이 한 장에 정리된다.",
+        en: "A minimal architecture slide on a large display, three stacked tiers connected by arrows, dark presentation room, soft projector glow, no people, no text",
       },
     ],
     critique:
-      "지피티 개요는 사실은 맞지만 훅이 '미스터리 실화'에서 끝납니다. 3초 안에 '멀쩡한 차'와 '1명 미발견'을 동시에 박아야 스크롤이 멈춥니다. 훅 교체: '시동이 걸리는 차를 두고, 영하의 산으로 걸어간 5명. 그중 1명은 아직도 없다.' 첫 자막은 화면 상단에 1.5배 크기로 올리세요.",
+      "숫자가 강한데 기준이 없습니다. 48%만 말하면 과장으로 읽힙니다. 동일 평가셋·6주 A/B를 훅 다음 줄에 넣고, 절감률은 자체 측정임을 표기하세요. 도입부는 유지하고, 마지막 CTA는 '호출 로그를 작업 유형별로 나눠 보기'처럼 한 가지 행동으로 좁히면 저장률이 올라갑니다.",
     factcheck:
-      "당시 지역지·UPI 보도와 수사 기록 교차 확인했습니다. 위키백과는 뺐습니다. '차량 정상 작동', '4명 발견 · 1명 미발견' 모두 일치. 다만 '영하 10도'는 그날 산간 체감 기준이라 자막에는 '영하의 산'으로 낮추는 게 안전합니다.",
+      "벤더 공식 가격표와 공개 벤치마크로 단가를 대조했습니다. 48%는 특정 워크로드의 A/B 측정값이라 자막에 '동일 품질 기준·자체 측정'을 붙여야 합니다. 특정 제품명 대신 경량·중간·상위 모델로 일반화한 표현은 유지하세요.",
     factNotes: [
-      "위키백과 제외 · 1978년 지역지·UPI 보도, 수사 기록 기준",
-      "'차량 시동 정상 · 연료 잔존' 일치",
-      "'4명 발견 · 게리 매디어스 미발견' 일치",
-      "'영하 10도' → 자막은 '영하의 산'으로 완화 권장",
+      "벤더 공식 가격표·공개 벤치마크 대조",
+      "48%는 자체 A/B 측정값으로 표기",
+      "품질 기준(평가셋 통과율) 먼저 명시",
+      "특정 모델명 대신 경량·중간·상위 모델로 일반화",
     ],
   },
   {
-    key: "tromp",
+    key: "onboarding",
     summary: [
-      "2016년 8월, 호주 빅토리아주 실반의 한 가족이 갑자기 집을 나섰습니다.",
-      "며칠 뒤 이들이 탄 차가 뉴사우스웨일스의 한 야외 주차장에 버려진 채 발견됩니다.",
-      "가족은 흩어져 발견됐고, 모두 '무언가가 우리를 쫓고 있었다'고 말했습니다. 그 무언가가 뭔지는 끝내 밝혀지지 않았습니다.",
+      "첫 화면 이탈의 주원인은 디자인이 아니라 다음 행동이 보이지 않는 것입니다. 사용자는 가입 직후 3초 안에 여기서 뭘 해야 하는지를 찾습니다.",
+      "개편은 세 가지입니다. 첫 화면에 주 행동 하나만 남기고, 빈 화면 대신 예시 데이터를 채우고, 진행 상태를 한 줄로 보여줍니다.",
+      "신규 가입자 4주 비교에서 첫 세션 이탈률이 30% 줄었고, 첫 핵심 행동 도달 시간은 41초에서 18초로 짧아졌습니다.",
     ],
-    hook: "집도 차도 버리고 1,500km를 달려간 가족. 그들은 '뭔가가 쫓아온다'고만 말했다.",
+    hook: "첫 화면에서 30%가 나가는 이유는 디자인이 아니라, 다음에 뭘 해야 하는지가 없어서입니다.",
     altHooks: [
-      "새벽에 집을 나선 5인 가족, 나흘 뒤 차를 버리고 숲에서 발견됐다.",
-      "'아무것도 안 들고 나왔다' — 가족이 사라진 그 밤의 기록.",
+      "빈 화면에 버튼 하나. 그게 이탈률 30%의 정체였습니다.",
+      "온보딩은 설명이 아니라 첫 성공 경험을 설계하는 일입니다.",
+      "가입 후 3초, 사용자는 기능이 아니라 다음 행동을 찾습니다.",
     ],
     narration:
-      "2016년 8월, 호주 빅토리아주 실반. 한 가족이 아무 설명 없이 집을 나섭니다. 휴대전화도 두고, 예약도 없이. 나흘 뒤, 이들이 탄 차가 뉴사우스웨일스의 야외 주차장에 버려진 채 발견됩니다. 열쇠는 꽂혀 있었고, 차는 잠기지도 않았습니다. 가족은 숲에서 흩어진 채로 발견됩니다. 아버지는 길에서, 어머니와 딸은 차에서 수십 킬로미터 떨어진 곳에서요. 이들이 입을 모아 한 말은 하나였습니다. '우리를 쫓는 게 있다.' 경찰은 어떤 위협도 찾지 못했습니다. 그런데도 이 가족은 지금도 그 밤에 대해 말하지 않습니다. 그들은 그날 밤, 무엇에서 도망친 걸까요.",
+      "첫 화면에서 30%가 나가는 이유는 디자인이 아니라 다음 행동이 보이지 않기 때문입니다. 사용자는 가입 직후 3초 동안 여기서 뭘 해야 하지를 찾습니다. 개편은 세 가지입니다. 첫째, 첫 화면에 주 행동 버튼 하나만 남깁니다. 둘째, 빈 화면 대신 예시 데이터를 미리 채워 결과물을 먼저 보여줍니다. 셋째, 진행 상태를 한 줄로 표시해 남은 단계를 알려줍니다. 측정은 첫 세션 이탈률과 첫 핵심 행동까지 걸린 시간, 두 개만 봅니다. 신규 가입자 4주 비교에서 이탈률은 30% 줄고, 도달 시간은 41초에서 18초로 짧아졌습니다. 오늘 할 일은 하나, 첫 화면에서 주 버튼 말고 나머지를 접어 보는 것입니다.",
     scenes: [
       {
         n: 1,
         seconds: 8,
-        ko: "새벽 4시, 불 꺼진 교외 주택 앞에 세워진 가족용 SUV. 현관문만 열린 채다.",
-        en: "A suburban Australian house at 4am, family SUV idling in the driveway, front door left open, warm porch light, empty street, cold blue pre-dawn sky, cinematic documentary, no people, no text",
+        ko: "개편 전 첫 화면. 버튼과 배너가 다섯 개, 시선이 흩어진다.",
+        en: "A cluttered SaaS first screen with five competing buttons and banners, screen recording style, slightly desaturated, subtle camera push-in, no readable text",
       },
       {
         n: 2,
         seconds: 9,
-        ko: "고속도로를 달리는 차 안, 뒷좌석에 접힌 담요와 아이 신발만 보인다.",
-        en: "Inside a moving car at night on a long highway, folded blankets and a child's shoes on the back seat, dashboard glow, empty seats, handheld close shot, moody, no people, no text",
+        ko: "깔때기 차트. 첫 세션에서 급격히 떨어지는 이탈 곡선.",
+        en: "A funnel chart on a dark dashboard, sharp drop at the first-session step, thin white grid, red accent on the drop, minimal data-viz style, no readable text",
       },
       {
         n: 3,
         seconds: 9,
-        ko: "숲 가장자리 야외 주차장에 버려진 차. 문은 열려 있고 열쇠는 꽂혀 있다.",
-        en: "An abandoned family SUV in a gravel parking lot at the edge of a forest, doors open, keys still in the ignition, tall wet grass, overcast morning light, documentary reenactment, no people, no text",
+        ko: "개편 후 화면. 주 버튼 하나, 예시 데이터가 채워진 작업 영역.",
+        en: "A clean redesigned app screen with one primary action button and pre-filled sample data, soft neutral UI, daylight desk scene, shallow depth of field, no readable text",
       },
       {
         n: 4,
         seconds: 9,
-        ko: "수색대의 손전등이 숲을 훑는다. 나뭇가지에 걸린 옷자락 하나.",
-        en: "Search party flashlights sweeping through dense Australian bush at night, a piece of clothing caught on a branch in the foreground, fog, slow pan, cinematic realism, no visible faces, no text",
+        ko: "사용성 테스트. 참가자가 휴대폰 화면을 보며 첫 과업을 수행한다.",
+        en: "Over-the-shoulder shot of a usability test participant using a mobile app, blurred face, clipboard and notes beside, bright studio lighting, documentary style, no text",
       },
       {
         n: 5,
         seconds: 10,
-        ko: "아무도 없는 숲길, 안개 너머로 희미한 실루엣이 사라진다.",
-        en: "Empty forest road at dawn, a faint human silhouette dissolving into fog in the distance, static wide shot, muted green and grey palette, unsettling calm, no text",
+        ko: "개편 후 지표 대시보드. 도달 시간 그래프가 짧아진다.",
+        en: "A before-and-after metrics dashboard on a laptop, two descending time-to-value curves, calm blue palette, soft office light, no people, no readable text",
       },
     ],
     critique:
-      "개요는 좋은데 숫자가 없어서 임팩트가 약합니다. '나흘', '차를 버린 주차장', '쫓아온다'는 말을 훅에 넣으세요. 교체안: '집도 차도 버리고 1,500km를 달려간 가족. 그들은 뭔가가 쫓아온다고만 말했다.' 이건 확인된 거리라 팩트체크와 충돌 없습니다.",
+      "30%는 비교 기준이 없으면 신뢰를 잃습니다. 신규 가입자 4주 비교, 첫 세션 이탈률을 자막에 넣으세요. 디자인이 아니라라는 단정은 반박을 부르니 디자인보다 먼저로 완화하고, before/after 화면은 3초씩 짧게 대비시켜 보여주세요.",
     factcheck:
-      "2016년 ABC·시드니 모닝헤럴드 보도와 경찰 발표 기준으로 확인했습니다. 위키백과 제외. '가족 5명 실종', '차량 방치', '모두 생존 발견' 일치. 다만 '1,500km'는 이동 경로 합산 기준이라 '1,500km를 달려간'보다 '1,500km 떨어진 곳에서 발견된'이 안전합니다.",
+      "이탈률과 도달 시간은 자체 측정값입니다. 업계 평균과 비교하려면 SaaS 벤치마크 리포트의 표본과 기간을 함께 표기하세요. 3초 같은 체류 수치는 출처가 갈리므로 단정하지 않는 게 안전합니다.",
     factNotes: [
-      "위키백과 제외 · 2016년 ABC·SMH 보도, 경찰 발표 기준",
-      "'5인 가족 실종 후 전원 생존 발견' 일치",
-      "'차량 방치 · 열쇠 꽂힌 채' 일치",
-      "이동 거리는 '1,500km 떨어진 곳'으로 표기",
+      "30%는 신규 가입자 4주 비교 기준",
+      "도달 시간 41초 → 18초, 자체 측정",
+      "업계 평균 인용 시 표본·기간 병기",
+      "3초 체류 수치는 단정 금지",
     ],
   },
   {
-    key: "valentich",
+    key: "automation",
     summary: [
-      "1978년 10월 21일, 스무 살 조종사 프레더릭 발렌티치가 경비행기를 몰고 호주 배스 해협 상공에 있었습니다.",
-      "무전으로 '내 위에 큰 항공기가 있다', '저건 비행기가 아니다'라고 말한 직후, 통신이 끊깁니다.",
-      "기체와 조종사는 수십 년이 지난 지금도 발견되지 않았습니다.",
+      "1인 기업의 병목은 제작이 아니라 매일 반복되는 수집과 정리입니다. 이 구간을 3단계로 자동화하면 하루 두세 시간이 돌아옵니다.",
+      "1단계 수집: 키워드·경쟁사·뉴스를 자동으로 모읍니다. 2단계 가공: AI가 요약·분류·초안을 만들고 사람은 사실만 검수합니다. 3단계 발행: 예약 발행과 성과 수집을 자동화합니다.",
+      "핵심은 사람이 개입할 지점을 한 곳으로 줄이는 것입니다. 검수 지점이 세 개를 넘으면 자동화가 아니라 새 일이 됩니다.",
     ],
-    hook: "'저건 비행기가 아니다.' 그 한마디를 남기고, 비행기는 사라졌다.",
+    hook: "1인 기업이 하루 3시간을 되찾는 자동화 파이프라인, 딱 3단계입니다.",
     altHooks: [
-      "관제사가 들은 마지막 말은 '저건 비행기가 아닙니다'였다.",
-      "20살 조종사와 경비행기, 47년째 발견되지 않았다.",
+      "수집·가공·발행. 이 세 단계만 자동화하면 됩니다.",
+      "자동화가 새 일이 되는 이유는 검수 지점이 너무 많기 때문입니다.",
+      "하루 3시간을 콘텐츠 제작이 아니라 정리에 쓰고 있다면.",
     ],
     narration:
-      "1978년 10월 21일 저녁, 스무 살 조종사 프레더릭 발렌티치가 경비행기를 몰고 호주 배스 해협을 건너고 있었습니다. 그런데 관제사에게 이상한 말을 남깁니다. '내 위에 큰 항공기가 있다.' 관제사는 그런 항공기가 없다고 답했고, 잠시 뒤 그는 이렇게 말합니다. '저건 비행기가 아닙니다.' 그게 마지막 무전이었습니다. 레이더에서 사라진 뒤, 수색대가 바다를 뒤졌지만 기체도, 조종사도 나오지 않았습니다. 이후 수십 년 동안 목격담만 흘러나왔습니다. 같은 해, 그 바다 위에서 무슨 일이 있었던 걸까요.",
+      "1인 기업의 병목은 제작이 아니라 매일 반복되는 수집과 정리입니다. 자동화는 딱 세 단계면 됩니다. 1단계 수집, 키워드와 경쟁사, 뉴스를 자동으로 모읍니다. 2단계 가공, AI가 요약하고 분류하고 초안을 만듭니다. 사람은 사실 관계만 검수합니다. 3단계 발행, 예약 발행과 성과 수집을 자동으로 돌립니다. 중요한 건 검수 지점을 한 곳으로 줄이는 겁니다. 검수 지점이 세 개를 넘으면 자동화가 아니라 새로운 업무가 됩니다. 이 구조로 하루 두세 시간을 회수했습니다. 오늘 할 일은 하나, 내가 매일 반복하는 작업 세 개를 적어 보는 것입니다.",
     scenes: [
       {
         n: 1,
         seconds: 8,
-        ko: "1978년의 작은 비행장, 해 질 녘 경비행기 한 대에 오르는 젊은 조종사의 뒷모습.",
-        en: "A young pilot climbing into a small Cessna at a rural airfield in 1978, sunset, seen from behind, propeller still, warm orange sky, 1970s film grain, documentary reenactment, no text",
+        ko: "자동화 캔버스. 수집·가공·발행 세 노드가 선으로 연결된다.",
+        en: "A dark automation canvas with three connected nodes labeled by icons only, thin glowing connectors, subtle grid, isometric angle, minimal tech aesthetic, no text",
       },
       {
         n: 2,
         seconds: 9,
-        ko: "야간 조종석, 계기판 불빛만 켜진 어두운 화면. 창밖은 캄캄한 바다.",
-        en: "Cockpit interior at night, instrument panel glowing green, dark sea outside the window, pilot's hand on the yoke, shallow depth of field, tense atmosphere, no face visible, no text",
+        ko: "수집 단계. 뉴스·키워드 목록이 자동으로 쌓이는 화면.",
+        en: "A feed window filling with article cards and keyword chips automatically, laptop screen in a dim room, cursor blinking, shallow depth of field, no readable text",
       },
       {
         n: 3,
         seconds: 9,
-        ko: "레이더 화면 위 작은 점 하나가 사라진다. 관제사의 손이 화면을 짚는다.",
-        en: "Close-up of an old green radar screen, a single blip fading away, a controller's hand pointing at the glass, dim control room, 1978 technology, no text",
+        ko: "가공 단계. AI 요약 카드와 분류 태그가 생성되는 중.",
+        en: "Close-up of an AI summary card being generated, progress shimmer, category tags appearing one by one, soft blue glow, clean UI, no readable text",
       },
       {
         n: 4,
         seconds: 9,
-        ko: "새벽 바다 위 수색선의 불빛. 넓은 수면과 안개.",
-        en: "A search vessel's lights on a vast dark sea before dawn, fog over the water, aerial wide shot, cold blue tones, loneliness, no text",
+        ko: "발행 단계. 예약 발행 캘린더에 일정이 자동 배치된다.",
+        en: "A content calendar on a tablet, scheduled posts snapping into empty slots, warm morning light on a desk, overhead shot, no readable text",
       },
       {
         n: 5,
         seconds: 10,
-        ko: "텅 빈 활주로, 바람에 흔들리는 windsock. 화면에 '이거 진짤까?'를 얹는다.",
-        en: "An empty rural runway at dusk, wind sock moving in the wind, long shadows, static wide shot, dust, ending frame for a mystery short, grainy film, no people, no text",
+        ko: "성과 대시보드. 노출과 클릭 그래프가 완만하게 오른다.",
+        en: "A calm analytics dashboard with slowly rising impression and click curves, dark green accents, glass screen reflection, no people, no readable text",
       },
     ],
     critique:
-      "훅이 좋은데 '47년째'는 넣지 마세요. 숫자가 오히려 주의를 뺏습니다. 교체: '저건 비행기가 아니다. 그 한마디를 남기고, 비행기는 사라졌다.' 그리고 무전 음성은 실제 기록처럼 보이게 자막을 짧게 끊어 주세요.",
+      "3시간은 조건이 없으면 과장입니다. 콘텐츠 1편 기준, 주 5회 같은 기준을 붙이세요. 세 단계를 다 보여주려면 45초가 빡빡하니 2단계 검수 장면에 가장 긴 컷을 주고 나머지는 2초 컷으로 넘기세요.",
     factcheck:
-      "1978년 당시 호주 ABC·The Age 보도와 교통안전국 기록 기준입니다. 위키백과 제외. '1978년 10월 21일', '배스 해협', '마지막 무전 내용' 일치. '저건 비행기가 아니다'는 당시 보도에 나온 표현 그대로 쓰면 됩니다.",
+      "자동화 도구의 요금과 호출 제한은 벤더 공식 문서로 확인하고, 무료나 무제한이라고 단정하지 않습니다. 절감 시간은 자체 기록 기반 추정치이므로 측정 조건을 함께 표기하세요.",
     factNotes: [
-      "위키백과 제외 · 1978년 ABC·The Age 보도, 교통안전국 기록 기준",
-      "'1978-10-21 배스 해협 · 경비행기 실종' 일치",
-      "'저건 비행기가 아니다' 당시 보도 표현과 일치",
-      "기체·조종사 미발견 확인",
+      "절감 시간은 자체 기록 기준 추정치",
+      "도구 요금·호출 제한은 공식 문서 대조",
+      "무료·무제한 표현 금지",
+      "콘텐츠 1편·주 5회 등 기준 명시",
     ],
   },
 ];
 
 export function matchEpisode(topic: string): EpisodeContent | null {
   const t = topic.replace(/\s/g, "");
-  if (/유바|차버리고|산으로간/.test(t)) return EPISODES[0];
-  if (/트롬프|5인가족|하루아침/.test(t)) return EPISODES[1];
-  if (/발렌티치|프레더릭|무전|조종사/.test(t)) return EPISODES[2];
+  if (/라우팅|토큰비용|모델분기|api비용/.test(t)) return EPISODES[0];
+  if (/온보딩|이탈률|첫화면|ux개편/.test(t)) return EPISODES[1];
+  if (/파이프라인|자동화|요약쇼츠/.test(t)) return EPISODES[2];
   return null;
 }
 

@@ -141,7 +141,7 @@ export default function Dashboard({
         {/* rooms */}
         <div className="mt-5 flex items-baseline justify-between">
           <h2 className="text-[13px] font-semibold">작업방</h2>
-          <span className="text-[10.5px] text-faint">{rooms.length}개 · 밤 8시 업로드</span>
+          <span className="text-[10.5px] text-faint">{rooms.length}개 · 상시 가동</span>
         </div>
 
         <div className="mt-2 space-y-2">

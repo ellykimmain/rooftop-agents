@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AGENTS, PRESETS } from "@/lib/data";
+import { AGENTS, PRESETS_BY_KIND } from "@/lib/data";
 import { buildRun } from "@/lib/engine";
 import { useApp } from "@/lib/store";
 import type { Room, RunMessage, RunResult } from "@/lib/types";
@@ -18,23 +18,23 @@ import {
 import { AgentAvatar, Chip } from "./ui";
 
 const ROOM_PLACEHOLDER: Record<string, string> = {
-  shorts: "멀쩡한 차 버리고 영하 10도 산으로 간 5명 미스터리 실화",
-  marketing: "병원 상담에서 가격을 언제 꺼내야 할까",
-  money: "12월 서울 소상공인 지원금 공고 3건 정리",
+  shorts: "1인 기업·크리에이터용 AI 자동화 파이프라인 3단계 요약 쇼츠",
+  marketing: "SaaS 첫 화면 이탈률 30% 줄이는 온보딩 UX 개편안",
+  money: "B2B SaaS 런칭 캠페인: 타깃 한 문장과 채널 2개로 정리",
   custom: "오늘 이 방에서 다룰 안건을 적어줘",
 };
 
 const ROOM_META: Record<string, string[]> = {
-  shorts: ["뒤적 숏폼", "45초", "1.2배속", "훅 자막 상단"],
-  marketing: ["상담 스크립트", "가격 방향성", "문 앞 3초"],
-  money: ["스레드 훅", "공고 원문", "마감 우선"],
+  shorts: ["숏폼 대본", "장면 프롬프트", "45초", "훅 자막"],
+  marketing: ["MVP 구조", "UX 흐름", "API 비용"],
+  money: ["타깃 한 문장", "채널 2개", "성과 지표"],
   custom: ["커스텀 안건"],
 };
 
 const LOG_HINT: Record<string, string> = {
   shorts: "지피티 개요 → 클로드 훅 → 제미나이 팩트체크 → 융융이 정리",
-  marketing: "지피티 심리 → 클로드 상담 문장 → 융융이 정리",
-  money: "지피티 공고 → 클로드 스레드 훅 → 제미나이 원문 대조",
+  marketing: "지피티 구조 → 클로드 UX 검토 → 제미나이 비용 대조",
+  money: "지피티 타깃 → 클로드 문안 → 제미나이 자료 대조",
   custom: "융융이가 부른 워커들이 순서대로 의견을 냅니다",
 };
 
@@ -165,22 +165,20 @@ export default function RoomView({
             className="mt-2 min-h-[44px] w-full bg-transparent text-[13.5px] font-medium leading-[1.6] text-cream outline-none placeholder:text-faint/70"
           />
           <div className="mt-1 flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
-            {room.kind === "shorts"
-              ? PRESETS.map((p) => (
-                  <button
-                    key={p.label}
-                    onClick={() => setTopic(p.text)}
-                    className={cn(
-                      "shrink-0 rounded-full border px-2.5 py-[5px] text-[10px] transition-colors",
-                      topic === p.text
-                        ? "border-lamp/40 bg-lamp/10 text-lamp"
-                        : "border-line bg-white/[0.02] text-muted active:bg-white/[0.05]",
-                    )}
-                  >
-                    {p.label}
-                  </button>
-                ))
-              : null}
+            {(PRESETS_BY_KIND[room.kind] ?? []).map((p) => (
+              <button
+                key={p.label}
+                onClick={() => setTopic(p.text)}
+                className={cn(
+                  "shrink-0 rounded-full border px-2.5 py-[5px] text-[10px] transition-colors",
+                  topic === p.text
+                    ? "border-lamp/40 bg-lamp/10 text-lamp"
+                    : "border-line bg-white/[0.02] text-muted active:bg-white/[0.05]",
+                )}
+              >
+                {p.label}
+              </button>
+            ))}
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-line pt-2.5">
             {(ROOM_META[room.kind] ?? ROOM_META.custom).map((m) => (

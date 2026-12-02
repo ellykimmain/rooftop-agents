@@ -46,46 +46,46 @@ export const BUILTIN_ROOMS: Room[] = [
   {
     id: "shorts",
     emoji: "🎬",
-    name: "숏폼 제작 룸",
-    tagline: "뒤적 × Astra · 대본부터 프롬프트까지 원스톱",
+    name: "숏폼 제작실",
+    tagline: "숏폼 대본 · 장면 프롬프트 파이프라인",
     kind: "shorts",
     members: ["yoon", "gpt", "claude", "gemini"],
     builtin: true,
     featured: true,
   },
   {
-    id: "marketing",
-    emoji: "🏥",
-    name: "병원 마케팅 전략실",
-    tagline: "원장 vs 환자 심리 공방",
+    id: "dev",
+    emoji: "💻",
+    name: "제품 개발실",
+    tagline: "MVP 구조 · UX 개선 · API 비용 점검",
     kind: "marketing",
     members: ["yoon", "gpt", "claude"],
     builtin: true,
   },
   {
-    id: "money",
-    emoji: "💰",
-    name: "데일리 머니픽 연구소",
-    tagline: "스레드 훅 × 지원금 공고",
+    id: "marketing",
+    emoji: "📣",
+    name: "홍보 마케팅실",
+    tagline: "캠페인 기획 · 경쟁사 분석 · 성과 지표",
     kind: "money",
     members: ["yoon", "gpt", "claude", "gemini"],
     builtin: true,
   },
 ];
 
-export const PRESETS = [
-  {
-    label: "유바 카운티 파이브",
-    text: "멀쩡한 차 버리고 영하 10도 산으로 간 5명 미스터리 실화",
-  },
-  {
-    label: "트롬프 가족",
-    text: "호주에서 하루아침에 사라진 5인 가족, 차를 버리고 걸어간 이유",
-  },
-  {
-    label: "발렌티치",
-    text: "무전에 '저건 비행기가 아니다'를 남기고 사라진 조종사",
-  },
-];
+export const PRESETS_BY_KIND: Record<string, { label: string; text: string }[]> = {
+  shorts: [
+    { label: "AI 자동화 3단계", text: "1인 기업·크리에이터용 AI 자동화 파이프라인 3단계 요약 쇼츠" },
+    { label: "런칭 30초 티저", text: "신제품 출시 30초 티저: 첫 3초에 시선을 붙이는 오프닝" },
+  ],
+  marketing: [
+    { label: "API 비용 48% 절감", text: "멀티 AI 라우팅으로 API 토큰 비용 48% 절감하는 아키텍처 설계" },
+    { label: "온보딩 이탈 30%", text: "SaaS 첫 화면 이탈률 30% 줄이는 온보딩 UX 개편안" },
+  ],
+  money: [
+    { label: "B2B 런칭 캠페인", text: "B2B SaaS 런칭 캠페인: 타깃 한 문장과 채널 2개로 정리" },
+    { label: "경쟁사 메시지 비교", text: "경쟁사 3곳 메시지 비교로 우리 제품 포지셔닝 잡기" },
+  ],
+};
 
-export const ROOM_EMOJIS = ["🎬", "🏥", "💰", "🧵", "✍️", "🔍"];
+export const ROOM_EMOJIS = ["🎬", "💻", "📣", "🧵", "✍️", "🔍"];

@@ -69,7 +69,7 @@ export function astraPromptPack(input: {
     lines.push("");
   });
   lines.push("▶ 공통 설정: 9:16 세로, 1080×1920, 시네마틱 다큐 재현, 실사 톤, 자막 없음(자막은 편집에서)");
-  lines.push("▶ 마무리: '이거 진짤까?' + 뒤적 로고 + 딸깍 사운드");
+  lines.push("▶ 마무리: 질문 한 줄 + 채널 로고 + 딸깍 사운드");
   return lines.join("\n");
 }
 
