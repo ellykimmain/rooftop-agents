@@ -140,7 +140,7 @@ export default function SettingsTab() {
       </section>
 
       <p className="mt-4 px-1 text-center text-[9px] leading-relaxed text-faint/70">
-        옥상 비서실은 프로토타입입니다. 실제 LLM 응답과 요금 청구는 연결한 키의 제공자 정책을 따릅니다.
+        우여니 에이전시는 프로토타입입니다. 실제 LLM 응답과 요금 청구는 연결한 키의 제공자 정책을 따릅니다.
       </p>
 
       <Sheet

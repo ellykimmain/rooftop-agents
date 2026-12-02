@@ -33,8 +33,8 @@ export default function TokensTab() {
     <div className="roof-sky min-h-screen px-5 pb-8 pt-4">
       <div className="flex items-start justify-between">
         <div>
-          <div className="text-[10px] font-semibold tracking-[0.22em] text-lamp/70">TOKEN KEEPER</div>
-          <h1 className="mt-1.5 text-[21px] font-bold tracking-tight">토큰 지킴이</h1>
+          <div className="text-[10px] font-semibold tracking-[0.22em] text-lamp/70">TOKEN GUARD</div>
+          <h1 className="mt-1.5 text-[21px] font-bold tracking-tight">토큰 가드</h1>
           <p className="mt-1 text-[11.5px] text-muted">필요한 애만, 필요한 만큼만 부른다.</p>
         </div>
         <span className="grid h-10 w-10 place-items-center rounded-[14px] border border-lamp/30 bg-lamp/10 text-lamp">
@@ -143,7 +143,7 @@ export default function TokensTab() {
 
       {/* rules */}
       <div className="mt-4 rounded-xl2 border border-line bg-surface p-4">
-        <h2 className="text-[12.5px] font-semibold">지킴이 규칙</h2>
+        <h2 className="text-[12.5px] font-semibold">가드 규칙</h2>
         <div className="mt-2.5 space-y-2">
           {RULES.map((r) => (
             <div key={r.title} className="flex items-start gap-2">

@@ -145,7 +145,7 @@ function buildMessages(kind: Room["kind"], topic: string, ep: EpisodeContent, co
         : `연구소 집합. 오늘 안건 "${shortSummary(topic)}". 지피티는 공고·키워드 후보, 클로드는 스레드 훅, 제미나이는 공고 원문 대조. 중복 호출 금지.`;
 
   const messages: RunMessage[] = [
-    { id: "m1", agent: "yoon", tag: "소집", text: summon },
+    { id: "m1", agent: "yoon", tag: "호출", text: summon },
     {
       id: "m2",
       agent: "gpt",
@@ -170,7 +170,7 @@ function buildMessages(kind: Room["kind"], topic: string, ep: EpisodeContent, co
       tag: "마무리",
       text:
         kind === "shorts"
-          ? `스파링 끝. 훅·45초 대본·아스트라 5장면 프롬프트까지 패널에 올렸어. 복사해서 아스트라에 붙이면 돼. ${
+          ? `크루 회의 끝. 훅·45초 대본·아스트라 5장면 프롬프트까지 패널에 올렸어. 복사해서 아스트라에 붙이면 돼. ${
               mode === "save" ? "토큰은 전체 호출 대비 절반 가까이 아꼈고." : "이번엔 전체 호출로 돌렸어."
             }`
           : `정리 끝. 핵심 진단·바로 쓸 문장·실행 체크까지 패널에 올렸어. 복사해서 그대로 쓰면 돼.`,

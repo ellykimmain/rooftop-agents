@@ -18,7 +18,7 @@ import { Sheet } from "./ui";
 type Tab = "home" | "records" | "tokens" | "settings";
 
 const TABS: { id: Tab; label: string; icon: (p: { size?: number; className?: string }) => React.JSX.Element }[] = [
-  { id: "home", label: "옥상", icon: RoofIcon },
+  { id: "home", label: "본부", icon: RoofIcon },
   { id: "records", label: "기록", icon: HistoryIcon },
   { id: "tokens", label: "토큰", icon: BoltIcon },
   { id: "settings", label: "설정", icon: SlidersIcon },
@@ -76,7 +76,7 @@ function Shell() {
         />
       ) : (
         <>
-          <div className="pb-[76px]">
+          <div className="pb-[88px]">
             {tab === "home" && (
               <Dashboard
                 onOpenRoom={openRoom}
@@ -87,8 +87,8 @@ function Shell() {
             {tab === "tokens" && <TokensTab />}
             {tab === "settings" && <SettingsTab />}
           </div>
-          <nav className="fixed bottom-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2 border-t border-line bg-[#0A0E15]/90 backdrop-blur-xl">
-            <div className="grid grid-cols-4 pb-[env(safe-area-inset-bottom)]">
+          <nav className="fixed bottom-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2 border-t border-line bg-[#0A0E15]">
+            <div className="grid grid-cols-4 pb-[max(12px,env(safe-area-inset-bottom))]">
               {TABS.map(({ id, label, icon: Icon }) => {
                 const active = tab === id;
                 return (
@@ -157,7 +157,7 @@ function NewRoomSheet({
   const workerName = (id: AgentId) => AGENTS[id].name;
 
   return (
-    <Sheet open={open} onClose={onClose} title="새 옥상 작업방" subtitle="방 이름과 부를 워커를 정해줘">
+    <Sheet open={open} onClose={onClose} title="새 작업방" subtitle="방 이름과 부를 워커를 정해줘">
       <div className="space-y-3.5 pb-1">
         <div>
           <label className="text-[10px] font-medium text-faint">아이콘</label>
@@ -186,7 +186,7 @@ function NewRoomSheet({
             id="room-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="예: 스레드 카드뉴스 옥상"
+            placeholder="예: 스레드 카드뉴스 룸"
             className="mt-1.5 h-11 w-full rounded-xl border border-line bg-black/25 px-3 text-[12.5px] outline-none placeholder:text-faint/60 focus:border-lamp/40"
           />
         </div>
@@ -233,7 +233,7 @@ function NewRoomSheet({
               id: `custom-${Date.now()}`,
               emoji,
               name: name.trim(),
-              tagline: goal.trim() || "커스텀 안건 스파링",
+              tagline: goal.trim() || "커스텀 안건 회의",
               kind: "custom",
               members: ["yoon", ...members],
             })

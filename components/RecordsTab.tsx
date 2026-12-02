@@ -18,8 +18,8 @@ export default function RecordsTab({ onOpen }: { onOpen: (id: string) => void })
       <div className="flex items-start justify-between">
         <div>
           <div className="text-[10px] font-semibold tracking-[0.22em] text-lamp/70">ARCHIVE</div>
-          <h1 className="mt-1.5 text-[21px] font-bold tracking-tight">스파링 기록</h1>
-          <p className="mt-1 text-[11.5px] text-muted">옥상에서 끝난 안건은 여기 남아 있어.</p>
+          <h1 className="mt-1.5 text-[21px] font-bold tracking-tight">회의 기록</h1>
+          <p className="mt-1 text-[11.5px] text-muted">회의에서 끝난 안건은 여기 남아 있어.</p>
         </div>
         <span className="grid h-10 w-10 place-items-center rounded-[14px] border border-line bg-surface text-muted">
           <HistoryIcon size={18} />
@@ -39,7 +39,7 @@ export default function RecordsTab({ onOpen }: { onOpen: (id: string) => void })
               <CrownIcon size={20} />
             </div>
             <p className="mt-3 text-[12px] text-muted">아직 기록이 없어.</p>
-            <p className="mt-1 text-[10.5px] text-faint">옥상에서 한 판 돌리면 여기에 쌓여.</p>
+            <p className="mt-1 text-[10.5px] text-faint">크루 회의를 한 번 돌리면 여기에 쌓여.</p>
           </div>
         ) : (
           sessions.map((s) => (

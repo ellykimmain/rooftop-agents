@@ -35,6 +35,7 @@ export default function Dashboard({
   const totalSaved = sessions.reduce((acc, s) => acc + (s.tokens.baseline - s.tokens.total), 0);
   const totalBaseline = sessions.reduce((acc, s) => acc + s.tokens.baseline, 0);
   const savedPct = totalBaseline ? Math.round((totalSaved / totalBaseline) * 100) : 0;
+  const blocked = sessions.filter((s) => s.mode === "save").length * 3;
 
   const running = new Set<string>(["yoon"]);
 
@@ -46,17 +47,17 @@ export default function Dashboard({
         <div className="flex items-start justify-between">
           <div>
             <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.22em] text-lamp/70">
-              ROOFTOP AGENTS
+              UYOUNI AGENCY
               <span className="h-[3px] w-[3px] rounded-full bg-lamp/50" />
               <span className="tracking-[0.12em] text-faint">SEOUL</span>
             </div>
             <h1 className="mt-1.5 text-[23px] font-bold leading-[1.25] tracking-[-0.02em]">
-              우여니 옥상 비서실
+              우여니 에이전시
             </h1>
             <div className="mt-2 flex items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full border border-lamp/35 bg-lamp/10 px-2 py-[4px] text-[10.5px] font-semibold text-lamp">
                 <CrownIcon size={11} strokeWidth={2} />
-                융융 실장
+                융융 디렉터
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-good/25 bg-good/10 px-2 py-[4px] text-[10.5px] font-medium text-good">
                 <span className="h-1.5 w-1.5 animate-glow rounded-full bg-good" />
@@ -105,7 +106,7 @@ export default function Dashboard({
                 <BoltIcon size={15} strokeWidth={2} />
               </span>
               <div>
-                <div className="text-[13px] font-semibold text-cream">토큰 지킴이</div>
+                <div className="text-[13px] font-semibold text-cream">토큰 가드</div>
                 <div className="text-[10px] text-faint">필요한 AI만 골라 부릅니다</div>
               </div>
             </div>
@@ -125,7 +126,7 @@ export default function Dashboard({
             </div>
             <div className="text-right">
               <div className="text-[11.5px] font-semibold text-lamp">{formatNumber(totalSaved)} 토큰</div>
-              <div className="text-[9.5px] text-faint">중복 호출 0% · 차단 {sessions.length * 3}회</div>
+              <div className="text-[9.5px] text-faint">중복 호출 0% · 차단 {blocked}회</div>
             </div>
           </div>
 
@@ -158,7 +159,7 @@ export default function Dashboard({
             className="flex w-full items-center justify-center gap-1.5 rounded-xl2 border border-dashed border-line-strong bg-white/[0.015] py-3 text-[12px] font-medium text-muted active:scale-[0.995]"
           >
             <PlusIcon size={14} />
-            새 옥상 작업방 만들기
+            새 작업방 만들기
           </button>
         </div>
 

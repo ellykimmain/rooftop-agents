@@ -7,7 +7,7 @@ export const AGENTS: Record<
   yoon: {
     id: "yoon",
     name: "융융이",
-    role: "총괄 실장",
+    role: "총괄 디렉터",
     model: "지휘 · 검수",
     emoji: "🐰",
     color: "#F5C664",
@@ -46,7 +46,7 @@ export const BUILTIN_ROOMS: Room[] = [
   {
     id: "shorts",
     emoji: "🎬",
-    name: "숏폼 제작 옥상",
+    name: "숏폼 제작 룸",
     tagline: "뒤적 × Astra · 대본부터 프롬프트까지 원스톱",
     kind: "shorts",
     members: ["yoon", "gpt", "claude", "gemini"],
@@ -57,7 +57,7 @@ export const BUILTIN_ROOMS: Room[] = [
     id: "marketing",
     emoji: "🏥",
     name: "병원 마케팅 전략실",
-    tagline: "원장 vs 환자 심리 스파링",
+    tagline: "원장 vs 환자 심리 공방",
     kind: "marketing",
     members: ["yoon", "gpt", "claude"],
     builtin: true,

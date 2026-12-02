@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "우여니 옥상 비서실",
-  description: "융융이 실장이 AI 워커들을 소집해 숏폼 대본부터 Astra 프롬프트까지 한 번에 정리합니다.",
+  title: "우여니 에이전시",
+  description: "융융 디렉터가 AI 크루를 호출해 숏폼 대본부터 Astra 프롬프트까지 한 번에 정리합니다.",
   manifest: "/manifest.json",
-  applicationName: "옥상 비서실",
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "옥상 비서실" },
+  applicationName: "우여니 에이전시",
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "우여니 에이전시" },
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

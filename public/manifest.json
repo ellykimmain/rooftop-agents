@@ -1,7 +1,7 @@
 {
-  "name": "우여니 옥상 비서실",
-  "short_name": "옥상 비서실",
-  "description": "융융이 실장이 AI 워커들을 소집해 숏폼 기획부터 Astra 프롬프트까지 정리하는 옥상 작업실.",
+  "name": "우여니 에이전시",
+  "short_name": "우여니 에이전시",
+  "description": "융융 디렉터가 AI 크루를 호출해 숏폼 기획부터 Astra 프롬프트까지 정리하는 에이전시 본부.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

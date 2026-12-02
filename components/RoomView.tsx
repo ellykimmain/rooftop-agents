@@ -196,7 +196,7 @@ export default function RoomView({
           <span className="flex min-w-0 items-center gap-1.5 text-[10px] text-muted">
             <UsersIcon size={12} className="shrink-0 text-lamp/80" />
             <span className="truncate">
-              소집{" "}
+              투입 크루{" "}
               <span className="text-cream">
                 {room.members
                   .filter((m) => m !== "yoon")
@@ -231,12 +231,12 @@ export default function RoomView({
                   <span className="h-1.5 w-1.5 animate-blink rounded-full bg-lamp [animation-delay:150ms]" />
                   <span className="h-1.5 w-1.5 animate-blink rounded-full bg-lamp [animation-delay:300ms]" />
                 </span>
-                옥상에 애들 올라오는 중
+                크루 모이는 중
               </>
             ) : (
               <>
                 <PlayIcon size={14} />
-                옥상 집합 & 스파링 시작
+                크루 회의 시작
                 <span className="ml-1 rounded-md bg-black/15 px-1.5 py-[2px] text-[9px] font-semibold text-[#3A2A0C]">
                   토큰 절약
                 </span>
@@ -248,7 +248,7 @@ export default function RoomView({
             <div className="flex flex-1 items-center gap-2 rounded-[15px] border border-good/25 bg-good/[0.06] px-3 py-2.5">
               <SparkIcon size={14} className="text-good" />
               <div className="text-[10.5px] leading-tight text-cream/90">
-                스파링 완료 · <span className="text-good">{formatNumber(result?.tokens.total ?? 0)} 토큰</span>
+                크루 회의 완료 · <span className="text-good">{formatNumber(result?.tokens.total ?? 0)} 토큰</span>
                 <div className="text-[9px] text-faint">
                   전체 호출 대비 {result?.tokens.savedPct ?? 0}% 절약 · 패널 준비됨
                 </div>
@@ -267,7 +267,7 @@ export default function RoomView({
         <div id="sparring-log" className="mt-5 scroll-mt-16">
           <div className="flex items-center justify-between">
             <button onClick={() => setLogOpen((v) => !v)} className="flex items-center gap-1.5">
-              <h2 className="text-[13px] font-semibold">스파링 로그</h2>
+              <h2 className="text-[13px] font-semibold">회의록</h2>
               <span className="text-[10px] text-faint">
                 {phase === "idle" ? "대기 중" : phase === "running" ? `${shown.length}/${messages.length}` : `${messages.length}개`}
               </span>
