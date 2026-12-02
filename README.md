@@ -55,6 +55,16 @@ public/              manifest.json, 아이콘 3종, 폰트 5종
 
 `buildRun()`이 돌려주는 `SparringRun` 형태만 유지하면 화면은 그대로 둘 수 있습니다. `lib/providers.ts`의 `PROVIDERS`에 정의된 엔드포인트·모델·요청 본문을 서버 라우트에서 호출하고, 응답을 `RunResult`로 매핑하면 됩니다. 브라우저에 저장한 키를 서버로 보내지 않으려면 서버 환경변수(`OPENAI_API_KEY` 등)를 쓰는 쪽이 안전합니다.
 
+## 배포
+
+| 항목 | 값 |
+| --- | --- |
+| GitHub | https://github.com/ellykimmain/rooftop-agents |
+| 프로덕션 (모바일에서 바로 열기) | **https://rooftop-agents.vercel.app** |
+| Vercel 프로젝트 | `ellykimmain-2107/rooftop-agents` (Next.js 기본 설정, 환경변수 없음) |
+
+`main` 브랜치에 푸시하면 Vercel이 자동으로 프로덕션 배포합니다. 결제·로그인·서버 저장이 없는 정적 앱이라 별도 설정 없이 동작합니다.
+
 ## 검증 (2026-12-02)
 
 - `npm run build` 성공 (Next 15.5.29, 타입체크 포함)
