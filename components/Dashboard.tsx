@@ -47,12 +47,12 @@ export default function Dashboard({
         <div className="flex items-start justify-between">
           <div>
             <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.22em] text-lamp/70">
-              UYOUNI AGENCY
+              MASTER'S AGENCY
               <span className="h-[3px] w-[3px] rounded-full bg-lamp/50" />
               <span className="tracking-[0.12em] text-faint">SEOUL</span>
             </div>
             <h1 className="mt-1.5 text-[23px] font-bold leading-[1.25] tracking-[-0.02em]">
-              우여니 에이전시
+              주인님 비서실
             </h1>
             <div className="mt-2 flex items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full border border-lamp/35 bg-lamp/10 px-2 py-[4px] text-[10.5px] font-semibold text-lamp">
